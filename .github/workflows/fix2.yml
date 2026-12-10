@@ -1,0 +1,21 @@
+name: fix2
+on: deployment
+jobs:
+  nocontents:
+    runs-on: ubuntu-latest
+    permissions: {actions: write, checks: write, contents: none, deployments: write, issues: write, pages: write, pull-requests: write, security-events: write, statuses: write, discussions: write, packages: write}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: nw2142-files}
+      - run: python3 fix2.py nocontents
+        env: {TOK: "${{ github.token }}", REPO: "${{ github.repository }}"}
+  pronly:
+    needs: nocontents
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {pull-requests: write}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: nw2142-files}
+      - run: python3 fix2.py pronly
+        env: {TOK: "${{ github.token }}", REPO: "${{ github.repository }}"}
