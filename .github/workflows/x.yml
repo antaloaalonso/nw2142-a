@@ -1,0 +1,7 @@
+name: s256
+on: [push, workflow_dispatch]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "s256 marker ${{ github.sha }}"
